@@ -1,0 +1,9 @@
+reactapp/node_modules/
+reactapp/build/
+springapp/target/
+
+.env
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickBill API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .endpoint { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; }
+        .error { background-color: #f8d7da; }
+        button { padding: 5px 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>QuickBill API Test Page</h1>
+    
+    <div class="endpoint">
+        <h3>Health Check</h3>
+        <button onclick="testHealth()">Test Health</button>
+        <div id="health-result"></div>
+    </div>
+    
+    <div class="endpoint">
+        <h3>Bills API</h3>
+        <button onclick="testBills()">Get All Bills</button>
+        <div id="bills-result"></div>
+    </div>
+    
+    <div class="endpoint">
+        <h3>Authentication</h3>
+        <button onclick="testAuth()">Test Login</button>
+        <div id="auth-result"></div>
+    </div>
+
+    <script>
+        async function testHealth() {
+            try {
+                const response = await fetch('http://localhost:9090/api/health');
+                const data = await response.json();
+                document.getElementById('health-result').innerHTML = 
+                    `<div class="success">✅ ${data.status} - ${data.message}</div>`;
+            } catch (error) {
+                document.getElementById('health-result').innerHTML = 
+                    `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testBills() {
+            try {
+                const response = await fetch('http://localhost:9090/api/bills');
+                const data = await response.json();
+                document.getElementById('bills-result').innerHTML = 
+                    `<div class="success">✅ Found ${data.length} bills</div>`;
+            } catch (error) {
+                document.getElementById('bills-result').innerHTML = 
+                    `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testAuth() {
+            try {
+                const response = await fetch('http://localhost:9090/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'admin', password: 'admin123' })
+                });
+                const data = await response.json();
+                document.getElementById('auth-result').innerHTML = 
+                    `<div class="success">✅ Login successful!</div>`;
+            } catch (error) {
+                document.getElementById('auth-result').innerHTML = 
+                    `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
